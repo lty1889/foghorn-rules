@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foghorn Rules — your rule, their island</title>
+<meta name="description" content="You keep the lighthouse on a tiny island of six residents. Decree one rule a day for seven days and watch them live with it — the good, the grumbling, and the side effects nobody expected. Sign in with Pollinations and pay from your own balance; quest credit works.">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">⚓</span>
+    <span class="brand-name">Foghorn Rules</span>
+  </div>
+  <polli-connect budget="1" expiry="7" models="openai/gpt-5.4-nano"></polli-connect>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="lighthouse" aria-hidden="true">
+      <svg viewBox="0 0 120 160" role="img" aria-label="">
+        <polygon class="beam" points="60,26 118,6 118,52"/>
+        <polygon class="beam beam-left" points="60,26 2,6 2,52"/>
+        <rect x="50" y="18" width="20" height="16" rx="2" class="lamp-room"/>
+        <circle cx="60" cy="26" r="6" class="lamp"/>
+        <polygon points="48,38 72,38 78,140 42,140" class="tower"/>
+        <polygon points="46,66 74,66 76,92 44,92" class="stripe"/>
+        <polygon points="43,112 77,112 78,140 42,140" class="stripe"/>
+        <rect x="55" y="118" width="10" height="22" rx="4" class="door"/>
+        <path d="M6 146 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0" class="waves"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Your rule.<br>Their island.</h1>
+      <p class="lede">
+        You keep the lighthouse on Gullrock, a speck of an island with six
+        residents, one ferry, one bakery and one very opinionated goat.
+        The harbour festival is in seven days. Each morning you decree
+        <strong>one rule</strong> — then watch the island live with it.
+      </p>
+      <p class="billing">
+        Sign in with Pollinations and each day is billed to your own balance
+        (quest credit works; a full week costs a fraction of a cent).
+        Nothing you type is stored anywhere.
+      </p>
+    </div>
+  </section>
+
+  <section class="board" aria-labelledby="board-heading">
+    <div class="board-head">
+      <h2 id="board-heading">Gullrock, <span id="day-label">day 1 of 7</span></h2>
+      <span class="mode" id="mode-label">Live island</span>
+    </div>
+    <div class="meters" id="meters"></div>
+    <p class="residents" id="residents"></p>
+  </section>
+
+  <section class="decree" aria-labelledby="decree-heading">
+    <h2 id="decree-heading">Today's decree</h2>
+    <label for="rule">One rule for the island</label>
+    <textarea id="rule" rows="2" maxlength="180"
+      placeholder="Everyone must trade jobs for a day — the baker runs the ferry, the captain bakes."></textarea>
+    <div class="row between">
+      <span class="hint" id="rule-count">0 / 180</span>
+      <span class="hint" id="connect-hint">Connect your Pollinations account (top right) to rule the live island.</span>
+    </div>
+    <div class="chips" id="chips" aria-label="Example decrees"></div>
+    <div class="row actions">
+      <button id="enact" class="primary" type="button">Sound the foghorn — enact it</button>
+      <button id="sample" class="ghost" type="button">Play the 3-day sample</button>
+      <button id="restart" class="ghost" type="button" hidden>New week</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="log" class="log" aria-label="Island log"></section>
+
+  <section id="ending" class="ending" hidden>
+    <h2 id="ending-title">Festival morning</h2>
+    <p id="ending-text"></p>
+    <p class="grade" id="ending-grade"></p>
+    <div class="row actions">
+      <button id="copy" class="ghost" type="button">Copy the island log</button>
+      <button id="again" class="primary" type="button">Rule another week</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Foghorn Rules is a small fictional island. No real residents, goats or
+    festivals were governed in the making of this game.
+  </p>
+  <a href="https://pollinations.ai/?ref=badge">
+    <img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg"
+         alt="Made with pollinations.ai" height="28">
+  </a>
+</footer>
+</body>
+</html>
